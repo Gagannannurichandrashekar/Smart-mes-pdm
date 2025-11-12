@@ -1,0 +1,14 @@
+{
+  "rows": [
+    {
+      "equipment_id": "PRESS-12",
+      "timestamp": "2025-01-01T00:00:00Z",
+      "runtime_hrs": 0.0,
+      "temp_c": 61.5,
+      "vibration_rms": 0.3,
+      "pressure_bar": 117.5,
+      "current_a": 48.7,
+      "fault_code": "P0"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+models/mlruns/
+models/latest/*.tmp
+*.pyc
+.env
+data/raw/*
+!data/raw/telemetry.csv
+# Keep model files for deployment
+!models/latest/model.bin
+!models/latest/schema.json

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart MES PDM - Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card h3 {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .stat-card.low { border-left: 4px solid #4CAF50; }
+        .stat-card.moderate { border-left: 4px solid #FFC107; }
+        .stat-card.high { border-left: 4px solid #FF9800; }
+        .stat-card.critical { border-left: 4px solid #F44336; }
+        
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .chart-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .chart-card h3 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .equipment-list {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .equipment-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .equipment-item:last-child {
+            border-bottom: none;
+        }
+        
+        .risk-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .risk-low { background: #4CAF50; }
+        .risk-moderate { background: #FFC107; }
+        .risk-high { background: #FF9800; }
+        .risk-critical { background: #F44336; }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .refresh-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        .refresh-btn:hover {
+            background: #5568d3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏭 Smart MES PDM Dashboard</h1>
+            <p>Predictive Maintenance Monitoring System - Real-time Equipment Health Analytics</p>
+            <button class="refresh-btn" onclick="loadDashboard()">🔄 Refresh Data</button>
+        </div>
+        
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card loading">Loading...</div>
+        </div>
+        
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>Risk Distribution</h3>
+                <canvas id="riskChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Equipment Predictions</h3>
+                <canvas id="equipmentChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="equipment-list">
+            <h3 style="margin-bottom: 20px; color: #333;">Recent Predictions</h3>
+            <div id="equipmentList">Loading...</div>
+        </div>
+    </div>
+    
+    <script>
+        const API_BASE = window.location.origin;
+        let riskChart, equipmentChart;
+        
+        async function loadDashboard() {
+            try {
+                // Load analytics
+                const analyticsRes = await fetch(`${API_BASE}/analytics`);
+                const analytics = await analyticsRes.json();
+                
+                // Load model info
+                const modelRes = await fetch(`${API_BASE}/model/info`);
+                const modelInfo = await modelRes.json();
+                
+                updateStats(analytics, modelInfo);
+                updateCharts(analytics);
+                updateEquipmentList(analytics);
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+                document.getElementById('statsGrid').innerHTML = 
+                    '<div class="stat-card">Error loading data. Make sure the API is running.</div>';
+            }
+        }
+        
+        function updateStats(analytics, modelInfo) {
+            const stats = `
+                <div class="stat-card low">
+                    <h3>Total Predictions</h3>
+                    <div class="value">${analytics.total_predictions || 0}</div>
+                </div>
+                <div class="stat-card moderate">
+                    <h3>Equipment Monitored</h3>
+                    <div class="value">${analytics.equipment_count || 0}</div>
+                </div>
+                <div class="stat-card high">
+                    <h3>High Risk Equipment</h3>
+                    <div class="value">${analytics.high_risk_count || 0}</div>
+                </div>
+                <div class="stat-card critical">
+                    <h3>Avg Failure Score</h3>
+                    <div class="value">${(analytics.average_failure_score || 0).toFixed(4)}</div>
+                </div>
+            `;
+            document.getElementById('statsGrid').innerHTML = stats;
+        }
+        
+        function updateCharts(analytics) {
+            // Risk Distribution Chart
+            const riskCtx = document.getElementById('riskChart').getContext('2d');
+            if (riskChart) riskChart.destroy();
+            
+            riskChart = new Chart(riskCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Low', 'Moderate', 'High', 'Critical'],
+                    datasets: [{
+                        data: [
+                            analytics.risk_distribution?.LOW || 0,
+                            analytics.risk_distribution?.MODERATE || 0,
+                            analytics.risk_distribution?.HIGH || 0,
+                            analytics.risk_distribution?.CRITICAL || 0
+                        ],
+                        backgroundColor: ['#4CAF50', '#FFC107', '#FF9800', '#F44336']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true
+                }
+            });
+            
+            // Equipment Predictions Chart
+            const equipCtx = document.getElementById('equipmentChart').getContext('2d');
+            if (equipmentChart) equipmentChart.destroy();
+            
+            const equipData = analytics.predictions_by_equipment || {};
+            equipmentChart = new Chart(equipCtx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(equipData).slice(0, 10),
+                    datasets: [{
+                        label: 'Predictions',
+                        data: Object.values(equipData).slice(0, 10),
+                        backgroundColor: '#667eea'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        }
+        
+        function updateEquipmentList(analytics) {
+            const equipData = analytics.predictions_by_equipment || {};
+            const items = Object.entries(equipData)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 10)
+                .map(([equip, count]) => `
+                    <div class="equipment-item">
+                        <div>
+                            <strong>${equip}</strong>
+                            <span style="color: #666; margin-left: 10px;">${count} predictions</span>
+                        </div>
+                        <a href="${API_BASE}/equipment/${equip}/history" style="text-decoration: none;">
+                            <span class="risk-badge risk-moderate">View History</span>
+                        </a>
+                    </div>
+                `).join('');
+            
+            document.getElementById('equipmentList').innerHTML = items || '<div class="loading">No predictions yet</div>';
+        }
+        
+        // Load dashboard on page load
+        loadDashboard();
+        
+        // Auto-refresh every 30 seconds
+        setInterval(loadDashboard, 30000);
+    </script>
+</body>
+</html>
+

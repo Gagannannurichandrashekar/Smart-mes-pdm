@@ -1,0 +1,7 @@
+equipment_id,timestamp,failure_score,risk_level,recommendation,prediction_time
+PRESS-12,2025-01-01 00:00:00+00:00,6.692367602262037e-07,LOW,Normal operation. Continue routine monitoring.,2025-11-11T18:57:09.977228
+PRESS-12,2025-01-01 00:00:00+00:00,6.692367602262037e-07,LOW,Normal operation. Continue routine monitoring.,2025-11-11T18:59:54.864317
+PRESS-13,2025-01-01 01:00:00+00:00,0.33173959103643036,HIGH,Schedule maintenance within 7 days. Review equipment logs.,2025-11-11T18:59:54.929267
+PRESS-14,2025-01-01 02:00:00+00:00,0.999989212804475,CRITICAL,Immediate action required! Schedule maintenance within 24 hours.,2025-11-11T18:59:54.972788
+PRESS-15,2025-01-01 03:00:00+00:00,0.0003025341302242036,LOW,Normal operation. Continue routine monitoring.,2025-11-11T18:59:55.031062
+PRESS-16,2025-01-01 04:00:00+00:00,0.9969623103341625,CRITICAL,Immediate action required! Schedule maintenance within 24 hours.,2025-11-11T18:59:55.031543
