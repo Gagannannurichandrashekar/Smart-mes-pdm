@@ -680,3 +680,207 @@
 2025-11-12 12:32:38,452 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0683s
 2025-11-12 12:32:38,461 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
 2025-11-12 12:32:38,463 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0025s
+2025-11-12 12:33:08,532 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:33:08,585 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0536s
+2025-11-12 12:33:08,597 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:33:08,599 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0024s
+2025-11-12 12:33:43,694 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:33:43,750 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0563s
+2025-11-12 12:33:43,766 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:33:43,769 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0032s
+2025-11-12 12:34:13,836 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:34:13,891 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0553s
+2025-11-12 12:34:13,904 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:34:13,908 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0036s
+2025-11-12 12:34:50,824 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:34:50,881 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0563s
+2025-11-12 12:34:51,079 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:34:51,082 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0024s
+2025-11-12 12:35:44,266 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:35:44,327 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0629s
+2025-11-12 12:35:44,335 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:35:44,337 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0025s
+2025-11-12 12:36:23,617 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:36:23,696 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0787s
+2025-11-12 12:36:23,739 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:36:23,741 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0022s
+2025-11-12 12:37:27,723 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:37:27,787 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0669s
+2025-11-12 12:37:27,803 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:37:27,805 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0025s
+2025-11-12 12:39:44,623 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:39:44,682 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0589s
+2025-11-12 12:39:44,686 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:39:44,688 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0020s
+2025-11-12 12:40:14,734 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:40:14,794 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0605s
+2025-11-12 12:40:14,802 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:40:14,804 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0017s
+2025-11-12 12:40:55,346 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:40:55,415 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0690s
+2025-11-12 12:40:55,427 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:40:55,430 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0032s
+2025-11-12 12:41:41,705 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:41:41,771 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0670s
+2025-11-12 12:41:41,789 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:41:41,792 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0028s
+2025-11-12 12:42:39,046 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:42:39,144 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0974s
+2025-11-12 12:42:39,148 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:42:39,150 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0020s
+2025-11-12 12:43:09,068 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:43:09,124 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0566s
+2025-11-12 12:43:09,135 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:43:09,137 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0019s
+2025-11-12 12:43:13,262 - api.middleware - INFO - GET / - Client: 127.0.0.1
+2025-11-12 12:43:13,279 - api.middleware - INFO - GET / - Status: 200 - Time: 0.0176s
+2025-11-12 12:43:39,580 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:43:39,643 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0633s
+2025-11-12 12:43:39,681 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:43:39,684 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0027s
+2025-11-12 12:44:22,373 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:44:22,399 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0269s
+2025-11-12 12:44:22,418 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:44:22,420 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0026s
+2025-11-12 12:45:08,938 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:45:08,963 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0258s
+2025-11-12 12:45:09,220 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:45:09,226 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0064s
+2025-11-12 12:45:37,330 - api.middleware - INFO - GET /advanced/health-score/PRESS-106 - Client: 127.0.0.1
+2025-11-12 12:45:37,363 - api.middleware - INFO - GET /advanced/health-score/PRESS-106 - Status: 200 - Time: 0.0327s
+2025-11-12 12:46:16,255 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:46:16,327 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0727s
+2025-11-12 12:46:16,346 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:46:16,349 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0026s
+2025-11-12 12:47:38,024 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:47:38,082 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0578s
+2025-11-12 12:47:38,102 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:47:38,104 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0020s
+2025-11-12 12:48:12,545 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:48:12,601 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0559s
+2025-11-12 12:48:12,605 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:48:12,607 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0019s
+2025-11-12 12:48:38,623 - api.middleware - INFO - GET /docs - Client: 127.0.0.1
+2025-11-12 12:48:38,634 - api.middleware - INFO - GET /docs - Status: 200 - Time: 0.0103s
+2025-11-12 12:48:38,876 - api.middleware - INFO - GET /openapi.json - Client: 127.0.0.1
+2025-11-12 12:48:38,895 - api.middleware - INFO - GET /openapi.json - Status: 200 - Time: 0.0186s
+2025-11-12 12:48:39,072 - api.middleware - INFO - GET /apple-touch-icon-precomposed.png - Client: 127.0.0.1
+2025-11-12 12:48:39,080 - api.middleware - INFO - GET /apple-touch-icon-precomposed.png - Status: 404 - Time: 0.0084s
+2025-11-12 12:48:39,325 - api.middleware - INFO - GET /apple-touch-icon.png - Client: 127.0.0.1
+2025-11-12 12:48:39,327 - api.middleware - INFO - GET /apple-touch-icon.png - Status: 404 - Time: 0.0022s
+2025-11-12 12:48:42,574 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:48:42,625 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0515s
+2025-11-12 12:48:42,686 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:48:42,688 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0026s
+2025-11-12 12:49:12,693 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:49:12,751 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0584s
+2025-11-12 12:49:12,761 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:49:12,763 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0024s
+2025-11-12 12:49:43,364 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:49:43,408 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0449s
+2025-11-12 12:49:43,418 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:49:43,421 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0024s
+2025-11-12 12:50:13,311 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:50:13,331 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0208s
+2025-11-12 12:50:13,336 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:50:13,338 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0024s
+2025-11-12 12:50:43,448 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:50:43,492 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0459s
+2025-11-12 12:50:43,500 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:50:43,503 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0027s
+2025-11-12 12:51:13,547 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:51:13,604 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0564s
+2025-11-12 12:51:13,616 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:51:13,618 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0028s
+2025-11-12 12:51:48,518 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:51:48,591 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0737s
+2025-11-12 12:51:48,600 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:51:48,602 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0021s
+2025-11-12 12:51:58,290 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:51:58,313 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0241s
+2025-11-12 12:52:24,181 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:52:24,199 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0193s
+2025-11-12 12:52:24,206 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:52:24,209 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0025s
+2025-11-12 12:53:53,809 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:53:53,861 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0527s
+2025-11-12 12:53:53,884 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:53:53,886 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0026s
+2025-11-12 12:54:55,619 - api.middleware - INFO - GET /export/predictions - Client: 127.0.0.1
+2025-11-12 12:54:55,638 - api.middleware - INFO - GET /export/predictions - Status: 200 - Time: 0.0186s
+2025-11-12 12:55:24,009 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:55:24,053 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0435s
+2025-11-12 12:55:24,058 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:55:24,060 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0020s
+2025-11-12 12:55:29,732 - api.middleware - INFO - POST /predict - Client: 127.0.0.1
+2025-11-12 12:55:29,794 - api.middleware - INFO - POST /predict - Status: 400 - Time: 0.0626s
+2025-11-12 12:55:34,708 - api.middleware - INFO - POST /predict - Client: 127.0.0.1
+2025-11-12 12:55:34,714 - api.middleware - INFO - POST /predict - Status: 400 - Time: 0.0057s
+2025-11-12 12:57:44,888 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 12:57:44,944 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0555s
+2025-11-12 12:57:44,960 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 12:57:44,962 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0021s
+2025-11-12 13:01:33,196 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 13:01:33,267 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0713s
+2025-11-12 13:01:33,289 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 13:01:33,291 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0023s
+2025-11-12 13:05:38,875 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 13:05:38,939 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0643s
+2025-11-12 13:05:39,027 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 13:05:39,031 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0041s
+2025-11-12 13:14:18,956 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 13:14:19,050 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0948s
+2025-11-12 13:14:19,094 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 13:14:19,096 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0027s
+2025-11-12 13:22:58,961 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 13:22:59,043 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0837s
+2025-11-12 13:22:59,104 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 13:22:59,108 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0033s
+2025-11-12 14:02:04,554 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 14:02:05,488 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.9469s
+2025-11-12 14:02:05,593 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 14:02:05,618 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0252s
+2025-11-12 16:09:39,656 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 16:09:39,735 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0800s
+2025-11-12 16:09:39,832 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 16:09:39,835 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0027s
+2025-11-12 16:14:28,497 - api.middleware - INFO - GET /health - Client: 127.0.0.1
+2025-11-12 16:14:31,136 - api.middleware - INFO - GET /health - Status: 200 - Time: 2.6384s
+2025-11-12 16:14:53,494 - api.middleware - INFO - GET /docs - Client: 127.0.0.1
+2025-11-12 16:14:53,495 - api.middleware - INFO - GET /docs - Status: 200 - Time: 0.0007s
+2025-11-12 16:14:53,900 - api.middleware - INFO - GET /openapi.json - Client: 127.0.0.1
+2025-11-12 16:14:53,955 - api.middleware - INFO - GET /openapi.json - Status: 200 - Time: 0.0550s
+2025-11-12 16:14:58,915 - api.middleware - INFO - POST /predict/batch - Client: 127.0.0.1
+2025-11-12 16:14:58,927 - api.middleware - INFO - POST /predict/batch - Status: 200 - Time: 0.0127s
+2025-11-12 16:15:16,756 - api.middleware - INFO - POST /predict - Client: 127.0.0.1
+2025-11-12 16:15:17,857 - api.app - INFO - Prediction completed: 1 equipment in 1.074s
+2025-11-12 16:15:17,859 - api.middleware - INFO - POST /predict - Status: 200 - Time: 1.1044s
+2025-11-12 16:17:06,910 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 16:17:06,970 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0613s
+2025-11-12 16:18:59,214 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 16:18:59,257 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0438s
+2025-11-12 16:18:59,272 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 16:18:59,278 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0068s
+2025-11-12 16:19:29,322 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 16:19:29,377 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0556s
+2025-11-12 16:19:29,389 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 16:19:29,391 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0022s
+2025-11-12 16:20:06,894 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 16:20:06,955 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0624s
+2025-11-12 16:20:06,966 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 16:20:06,968 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0024s
+2025-11-12 16:20:36,905 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 16:20:36,966 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0613s
+2025-11-12 16:20:36,978 - api.middleware - INFO - GET /model/info - Client: 127.0.0.1
+2025-11-12 16:20:36,982 - api.middleware - INFO - GET /model/info - Status: 200 - Time: 0.0049s
+2025-11-12 16:21:02,706 - api.middleware - INFO - GET /equipment/MOTOR-202/history - Client: 127.0.0.1
+2025-11-12 16:21:02,763 - api.middleware - INFO - GET /equipment/MOTOR-202/history - Status: 200 - Time: 0.0579s
+2025-11-12 16:38:26,871 - api.middleware - INFO - GET /health - Client: 127.0.0.1
+2025-11-12 16:38:27,080 - api.middleware - INFO - GET /health - Status: 200 - Time: 0.2120s
+2025-11-12 16:38:30,124 - api.middleware - INFO - GET /analytics - Client: 127.0.0.1
+2025-11-12 16:38:30,199 - api.middleware - INFO - GET /analytics - Status: 200 - Time: 0.0761s
+2025-11-12 16:38:32,841 - api.middleware - INFO - GET / - Client: 127.0.0.1
+2025-11-12 16:38:32,844 - api.middleware - INFO - GET / - Status: 200 - Time: 0.0041s
+2025-11-12 16:38:41,983 - api.middleware - INFO - POST /predict - Client: 127.0.0.1
+2025-11-12 16:38:42,128 - api.app - INFO - Prediction completed: 1 equipment in 0.131s
+2025-11-12 16:38:42,132 - api.middleware - INFO - POST /predict - Status: 200 - Time: 0.1501s

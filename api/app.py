@@ -33,7 +33,6 @@ logging.basicConfig(
 
 logger = logging.getLogger(__name__)
 
-# TODO: maybe add more config options later
 app = FastAPI(
     title="Smart MES PDM API",
     version="0.1.0",
@@ -42,41 +41,36 @@ app = FastAPI(
     redoc_url="/redoc"
 )
 
-# CORS - allowing all for now, should restrict in prod
+# CORS setup
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # TODO: change this for production
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# middleware setup
+# middleware
 app.add_middleware(RequestLoggingMiddleware)
 app.add_middleware(SecurityHeadersMiddleware)
-# rate limiting disabled for now - uncomment if needed
-# app.add_middleware(RateLimitMiddleware, requests_per_minute=100)
 
-# storing predictions in json file for now
-# might move to db later if we get more data
+# prediction history storage
 HISTORY_FILE = Path("data/processed/prediction_history.json")
 HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
 
-# lazy loading the model - don't want it to crash on startup if model is missing
+# model loading
 _predictor = None
 
 def get_predictor():
     global _predictor
     if _predictor is None:
         model_dir = Path("./models/latest")
-        # check if model files exist
         if not (model_dir / "model.bin").exists() or not (model_dir / "schema.json").exists():
             raise ValueError("Model not found. Please train the model first using 'make train' or 'make train-sklearn'")
         try:
             _predictor = Predictor(str(model_dir))
         except Exception as e:
             logger.error(f"Failed to load predictor: {e}")
-            # model might be corrupted or incompatible
             raise ValueError(f"Failed to load model: {str(e)}. Model may be corrupted. Please retrain.")
     return _predictor
 
@@ -115,7 +109,6 @@ def health():
     """health check - returns system status and model info"""
     from .monitoring import get_system_health, check_dependencies
     
-    # check if model is loaded
     try:
         predictor = get_predictor()
         model_loaded = True
@@ -124,11 +117,9 @@ def health():
         model_loaded = False
         model_status = f"error: {str(e)[:50]}"
     
-    # get system metrics
     system_health = get_system_health()
     dependencies = check_dependencies()
     
-    # determine overall status
     overall_status = "healthy"
     if not model_loaded:
         overall_status = "degraded"
@@ -161,7 +152,6 @@ def model_info():
         else:
             features = []
         
-        # try to get training metadata if it exists
         training_info = {}
         info_file = model_dir / "training_info.json"
         if info_file.exists():
@@ -177,7 +167,7 @@ def model_info():
                 "n_folds": training_info.get("n_folds", "N/A")
             },
             feature_count=len(features),
-            features=features[:20]  # only showing first 20 to keep response size reasonable
+            features=features[:20]
         )
     except Exception as e:
         raise HTTPException(status_code=503, detail=f"Model info unavailable: {str(e)}")
@@ -188,7 +178,6 @@ def analytics():
     history = load_json(HISTORY_FILE)
     predictions = history.get("predictions", [])
     
-    # handle empty case
     if not predictions:
         return AnalyticsResponse(
             total_predictions=0,
@@ -201,7 +190,6 @@ def analytics():
     
     df = pd.DataFrame(predictions)
     
-    # calculate risk distribution
     risk_dist = df["risk_level"].value_counts().to_dict()
     risk_distribution = {
         "LOW": int(risk_dist.get("LOW", 0)),
@@ -214,7 +202,6 @@ def analytics():
     high_risk = risk_distribution["HIGH"] + risk_distribution["CRITICAL"]
     equipment_count = df["equipment_id"].nunique() if "equipment_id" in df.columns else 0
     
-    # top equipment by prediction count
     if "equipment_id" in df.columns:
         predictions_by_equipment = df["equipment_id"].value_counts().head(10).to_dict()
     else:
@@ -235,13 +222,11 @@ def equipment_history(equipment_id: str, limit: int = 100):
     history = load_json(HISTORY_FILE)
     predictions = history.get("predictions", [])
     
-    # filter by equipment
     equipment_predictions = [
         p for p in predictions 
         if p.get("equipment_id") == equipment_id
     ]
     
-    # sort newest first and limit results
     equipment_predictions.sort(key=lambda x: x.get("prediction_time", ""), reverse=True)
     equipment_predictions = equipment_predictions[:limit]
     
@@ -253,7 +238,6 @@ def equipment_history(equipment_id: str, limit: int = 100):
             "message": "No history found for this equipment"
         }
     
-    # simple trend calculation
     scores = [p.get("failure_score", 0) for p in equipment_predictions]
     
     return {
@@ -307,7 +291,6 @@ def _save_prediction_history(predictions: List[Dict]):
         pred["prediction_time"] = datetime.now().isoformat()
         history["predictions"].append(pred)
     
-    # limit history size to avoid huge files
     if len(history["predictions"]) > 10000:
         history["predictions"] = history["predictions"][-10000:]
     
@@ -318,7 +301,6 @@ def predict(req: PredictRequest, background_tasks: BackgroundTasks, request: Req
     """main prediction endpoint - returns failure scores and risk levels"""
     from .validation import validate_prediction_request
     
-    # validate input data
     validate_prediction_request([r.model_dump() for r in req.rows])
     
     if not req.rows:
@@ -364,7 +346,6 @@ def predict(req: PredictRequest, background_tasks: BackgroundTasks, request: Req
             }]
         )
     
-    # build summary response
     prediction_time = time.time() - start_time
     summary = {
         "total_equipment": len(predictions),
@@ -375,7 +356,6 @@ def predict(req: PredictRequest, background_tasks: BackgroundTasks, request: Req
         "processing_time_ms": round(prediction_time * 1000, 2)
     }
     
-    # update performance counters
     global _prediction_count, _total_prediction_time
     _prediction_count += 1
     _total_prediction_time += prediction_time
@@ -384,11 +364,7 @@ def predict(req: PredictRequest, background_tasks: BackgroundTasks, request: Req
     
     return PredictResponse(predictions=predictions, summary=summary)
 
-# ============================================================================
-# advanced features endpoints
-# ============================================================================
-
-# performance tracking variables
+# performance tracking
 _start_time = time.time()
 _request_count = 0
 _total_response_time = 0.0
@@ -401,7 +377,6 @@ def get_equipment_health_score(equipment_id: str):
     history = load_json(HISTORY_FILE)
     predictions = history.get("predictions", [])
     
-    # find predictions for this equipment
     equipment_predictions = [
         p for p in predictions 
         if p.get("equipment_id") == equipment_id
@@ -413,12 +388,10 @@ def get_equipment_health_score(equipment_id: str):
             detail=f"No predictions found for equipment {equipment_id}"
         )
     
-    # calculate health score - inverse of failure score
     scores = [p.get("failure_score", 0) for p in equipment_predictions]
     avg_score = np.mean(scores)
     health_score = max(0, min(100, (1 - avg_score) * 100))
     
-    # determine trend by comparing recent vs older predictions
     if len(scores) >= 2:
         recent_avg = np.mean(scores[:len(scores)//2])
         older_avg = np.mean(scores[len(scores)//2:])
@@ -431,10 +404,8 @@ def get_equipment_health_score(equipment_id: str):
     else:
         trend = "stable"
     
-    # Get current risk level
     current_risk = equipment_predictions[0].get("risk_level", "UNKNOWN")
     
-    # Generate recommendations
     recommendations = []
     if health_score < 30:
         recommendations.append("Critical health - Immediate maintenance required")
@@ -450,7 +421,6 @@ def get_equipment_health_score(equipment_id: str):
     elif trend == "improving":
         recommendations.append("Health is improving - Continue current maintenance schedule")
     
-    # Parse last prediction time safely
     last_pred_time_str = equipment_predictions[0].get("prediction_time", datetime.now().isoformat())
     try:
         if isinstance(last_pred_time_str, str) and last_pred_time_str != "string":
@@ -476,9 +446,7 @@ def get_time_series(equipment_id: str, days: int = Query(30, ge=1, le=365)):
     history = load_json(HISTORY_FILE)
     predictions = history.get("predictions", [])
     
-    # helper to parse dates safely - handles edge cases
     def safe_parse_date(date_str):
-        """parse iso date string, return now() if invalid"""
         if not date_str or date_str == "string" or not isinstance(date_str, str):
             return datetime.now()
         try:
@@ -486,7 +454,6 @@ def get_time_series(equipment_id: str, days: int = Query(30, ge=1, le=365)):
         except (ValueError, AttributeError):
             return datetime.now()
     
-    # Filter by equipment and date range
     cutoff_date = datetime.now() - timedelta(days=days)
     equipment_predictions = []
     for p in predictions:
@@ -544,9 +511,7 @@ def filter_predictions(filter: FilterRequest):
     history = load_json(HISTORY_FILE)
     predictions = history.get("predictions", [])
     
-    # date parsing helper - returns None if invalid
     def safe_parse_date(date_str):
-        """parse date string, return None if can't parse"""
         if not date_str or date_str == "string" or not isinstance(date_str, str):
             return None
         try:
@@ -554,7 +519,6 @@ def filter_predictions(filter: FilterRequest):
         except (ValueError, AttributeError):
             return None
     
-    # Apply filters
     filtered = predictions.copy()
     
     if filter.equipment_ids:
@@ -603,8 +567,6 @@ def get_performance_metrics():
     uptime = time.time() - _start_time
     avg_response_time = (_total_response_time / _request_count * 1000) if _request_count > 0 else 0
     avg_prediction_time = (_total_prediction_time / _prediction_count * 1000) if _prediction_count > 0 else 0
-    
-    # error rate tracking not implemented yet
     error_rate = 0.0
     
     return PerformanceMetrics(
@@ -622,7 +584,6 @@ def get_equipment_ranking(limit: int = Query(10, ge=1, le=100), sort_by: str = Q
     history = load_json(HISTORY_FILE)
     predictions = history.get("predictions", [])
     
-    # group predictions by equipment
     equipment_data = {}
     for pred in predictions:
         eq_id = pred.get("equipment_id")
@@ -637,7 +598,6 @@ def get_equipment_ranking(limit: int = Query(10, ge=1, le=100), sort_by: str = Q
         equipment_data[eq_id]["risk_levels"].append(pred.get("risk_level", "UNKNOWN"))
         equipment_data[eq_id]["prediction_count"] += 1
     
-    # calculate metrics for each equipment
     rankings = []
     for eq_id, data in equipment_data.items():
         avg_score = np.mean(data["scores"])
@@ -652,7 +612,6 @@ def get_equipment_ranking(limit: int = Query(10, ge=1, le=100), sort_by: str = Q
             "prediction_count": data["prediction_count"]
         })
     
-    # sort based on requested field
     if sort_by == "health_score":
         rankings.sort(key=lambda x: x["health_score"], reverse=True)
     elif sort_by == "failure_score":
@@ -672,14 +631,11 @@ def search_equipment(query: str = Query(..., min_length=1), limit: int = Query(1
     history = load_json(HISTORY_FILE)
     predictions = history.get("predictions", [])
     
-    # get all unique equipment ids
     equipment_ids = set(p.get("equipment_id") for p in predictions)
     
-    # filter by query (case insensitive)
     query_lower = query.lower()
     matching = [eq_id for eq_id in equipment_ids if query_lower in eq_id.lower()]
     
-    # build results for matching equipment
     results = []
     for eq_id in matching[:limit]:
         eq_predictions = [p for p in predictions if p.get("equipment_id") == eq_id]

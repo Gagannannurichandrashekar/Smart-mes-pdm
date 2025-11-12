@@ -1383,6 +1383,22 @@
       "risk_level": "CRITICAL",
       "recommendation": "Immediate action required! Schedule maintenance within 24 hours.",
       "prediction_time": "2025-11-11T19:18:46.414615"
+    },
+    {
+      "equipment_id": "PRESS-12",
+      "timestamp": "2025-01-15 10:00:00+00:00",
+      "failure_score": 8.080687702801698e-06,
+      "risk_level": "LOW",
+      "recommendation": "Normal operation. Continue routine monitoring.",
+      "prediction_time": "2025-11-12T16:15:17.860298"
+    },
+    {
+      "equipment_id": "PRESS-12",
+      "timestamp": "2025-01-15 10:00:00+00:00",
+      "failure_score": 8.080687702801698e-06,
+      "risk_level": "LOW",
+      "recommendation": "Normal operation. Continue routine monitoring.",
+      "prediction_time": "2025-11-12T16:38:42.134685"
     }
   ]
 }
